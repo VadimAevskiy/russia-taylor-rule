@@ -1,0 +1,27 @@
+# Parameters of the three systematic macro trading strategies.
+# Every key below maps onto a constructor argument of the corresponding
+# strategy class. Unknown keys are tolerated at runtime but it is good
+# practice to keep the YAML and the init signatures in lockstep.
+
+rate_residual:
+  estimation_window_months: 60
+  rebalance_frequency: monthly
+  quantile_top: 0.2
+  quantile_bottom: 0.2
+  leverage: 1.0
+  transaction_cost_bps: 3.0
+  model_id: 12
+
+oil_reer_overlay:
+  base_model: 12
+  upper_threshold: 2.0
+  lower_threshold: -2.0
+  volatility_target: 0.1
+  holding_period_months: 1
+  transaction_cost_bps: 5.0
+
+regime_volatility:
+  rolling_window_months: 60
+  critical_significance: 0.05
+  base_model: 14
+  transaction_cost_bps: 8.0

@@ -1,0 +1,57 @@
+# Default configuration for the econometric pipeline.
+# All dates are in YYYY-MM format. All numeric parameters are floats.
+
+seed: 20210618
+
+samples:
+  full:
+    start: 2008-08
+    end:   2017-11
+  pre_it:
+    start: 2008-08
+    end:   2014-11
+  it:
+    start: 2014-12
+    end:   2017-11
+
+variables:
+  interest_rate: MOSPRIME_1M
+  inflation: CPI_YOY
+  inflation_expectations: CPI_YOY_EXP_1M
+  unemployment_rate: UNEMP
+  unemployment_gap: UNEMP_HP_GAP
+  real_effective_exchange_rate: REER
+  nominal_exchange_rate: USDRUB
+  oil_price: BRENT
+  us_policy_rate: FEDFUNDS
+  euro_policy_rate: EURIBOR_3M
+
+hp_filter:
+  smoothing_parameter: 129600.0
+
+gmm:
+  kernel: bartlett
+  bandwidth: newey_west_1994
+  max_lag_for_auto_bandwidth: 12
+  number_of_stages: 2
+  tolerance: 1.0e-8
+  max_iterations: 500
+
+instruments:
+  # Instruments used across all specifications.
+  # Each series is included at lags 1 and 2 as in the thesis.
+  series:
+    - CPI_YOY
+    - UNEMP_HP_GAP
+    - USDRUB
+    - FEDFUNDS
+  lags: [1, 2]
+
+forecast:
+  horizon_start: 2014-12
+  horizon_end: 2017-11
+  in_sample_end: 2014-11
+  models: [1, 13, 14]
+
+structural_break:
+  candidate_date: 2014-10
